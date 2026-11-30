@@ -599,6 +599,17 @@ void SimulationManager::partitionImpulseResponses(int numChannels, int numSample
 #endif
 }
 
+void set_single_probe_influence(unsigned probe_index, ProbeBatch *batch, ProbeNeighborhood &data) {
+  for (auto i = 0; i < data.kMaxProbesPerBatch; ++i) {
+    data.probeIndices[i] = -1;
+    data.weights[0] = 0.f;
+  }
+
+  data.probeIndices[0] = probe_index;
+  data.weights[0] = 1.f;
+  data.batches[0] = batch;
+}
+
 void SimulationManager::simulatePathing()
 {
     PROFILE_FUNCTION();
@@ -618,7 +629,12 @@ void SimulationManager::simulatePathing()
             auto& simulator = *mPathSimulators[0][source->pathingInputs.probes.get()];
 
             sourceProbes.reset();
-            probeBatch->getInfluencingProbes(source->pathingInputs.source.origin, sourceProbes);
+#if 0
+            probeBatch->getInfluencingProbes(source->pathingInputs.source.origin,
+                                       sourceProbes);
+#else
+            set_single_probe_influence(source->pathingInputs.probeIndex, probeBatch, sourceProbes);
+#endif
             sourceProbes.checkOcclusion(*mScene, source->pathingInputs.source.origin);
             sourceProbes.calcWeights(source->pathingInputs.source.origin);
 
@@ -627,7 +643,12 @@ void SimulationManager::simulatePathing()
                 prevListenerProbeBatch = probeBatch;
 
                 listenerProbes.reset();
-                probeBatch->getInfluencingProbes(mSharedData->pathing.listener.origin, listenerProbes);
+#if 0
+                probeBatch->getInfluencingProbes(mSharedData->pathing.listener.origin,
+                                         listenerProbes);
+#else
+                set_single_probe_influence(mSharedData->pathing.listener_probe, probeBatch, listenerProbes);
+#endif
                 listenerProbes.checkOcclusion(*mScene, mSharedData->pathing.listener.origin);
                 listenerProbes.calcWeights(mSharedData->pathing.listener.origin);
             }

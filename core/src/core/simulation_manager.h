@@ -57,6 +57,7 @@ struct SharedReflectionSimulationInputs
 struct SharedPathingSimulationInputs
 {
     CoordinateSpace3f listener;
+    unsigned listener_probe;
     ValidationRayVisualizationCallback visCallback = nullptr;
     void* userData = nullptr;
 };

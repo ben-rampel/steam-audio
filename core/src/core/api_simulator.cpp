@@ -151,6 +151,7 @@ void CSimulator::setSharedInputs(IPLSimulationFlags flags,
     {
         SharedPathingSimulationInputs sharedPathingInputs;
         sharedPathingInputs.listener = *reinterpret_cast<CoordinateSpace3f*>(&sharedData->listener);
+        sharedPathingInputs.listener_probe = sharedData->listenerProbeIndex;
 
         if (Context::isCallerAPIVersionAtLeast(4, 3))
         {
@@ -403,6 +404,7 @@ void CSource::setInputs(IPLSimulationFlags flags,
         _source->pathingInputs.findAlternatePaths = (inputs->findAlternatePaths == IPL_TRUE);
         _source->pathingInputs.simplifyPaths = true;
         _source->pathingInputs.realTimeVis = true;
+        _source->pathingInputs.probeIndex = inputs->probeIndex;
 
         switch (inputs->distanceAttenuationModel.type)
         {

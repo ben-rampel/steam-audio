@@ -4050,6 +4050,9 @@ typedef struct {
 
     /** The deviation model to use for this source. Only used when simulating pathing. */
     IPLDeviationModel* deviationModel;
+
+    /** guess */
+    IPLuint32 probeIndex;
 } IPLSimulationInputs;
 
 /** Callback for visualizing valid path segments during call to \c iplSimulatorRunPathing.
@@ -4099,6 +4102,8 @@ typedef struct {
     /** Pointer to arbitrary user-specified data provided when calling the function that will
         call this callback.*/
     void* pathingUserData;
+
+    IPLuint32 listenerProbeIndex;
 } IPLSimulationSharedInputs;
 
 /** Simulation results for a source. */

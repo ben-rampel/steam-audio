@@ -104,6 +104,7 @@ struct PathingSimulationInputs
     bool realTimeVis;
     DistanceAttenuationModel distanceAttenuationModel;
     DeviationModel deviationModel;
+    unsigned probeIndex;
 };
 
 struct PathingSimulationState
